@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_exam_convocation" model="mail.template">
+        <field name="name">Examens : convocation de surveillance</field>
+        <field name="model_id" ref="exam_management.model_exam_invigilator"/>
+        <field name="subject">Convocation de surveillance - {{ ctx.get('exam_session_name') }}</field>
+        <field name="email_from">{{ (user.email_formatted or object.env.company.email_formatted) }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Envoyée à chaque surveillant lors de la validation du planning</field>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <t t-set="lines" t-value="ctx.get('exam_lines', [])"/>
+    <p>Bonjour <t t-out="object.name or ''">Karim Alaoui</t>,</p>
+    <p>
+        Le planning de la session <strong t-out="ctx.get('exam_session_name') or ''">Session normale</strong>
+        a été validé. Vous êtes désigné(e) pour assurer les surveillances suivantes :
+    </p>
+    <table t-if="lines" style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+        <thead>
+            <tr style="background-color: #1f3b70; color: #ffffff;">
+                <th style="padding: 6px 8px; text-align: left;">Date</th>
+                <th style="padding: 6px 8px; text-align: left;">Horaire</th>
+                <th style="padding: 6px 8px; text-align: left;">Épreuve</th>
+                <th style="padding: 6px 8px; text-align: left;">Salle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <t t-foreach="lines" t-as="line">
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                    <td style="padding: 6px 8px;" t-out="line['date']">mardi 12 janvier 2027</td>
+                    <td style="padding: 6px 8px;" t-out="line['hours']">09:00 - 11:00</td>
+                    <td style="padding: 6px 8px;">
+                        <t t-out="line['exam']">Programmation Java</t>
+                        <t t-if="line['level']"> (<t t-out="line['level']">GI3</t>)</t>
+                        <div t-if="line['instructions']" style="color: #6c757d; font-size: 12px;" t-out="line['instructions']">Documents interdits.</div>
+                    </td>
+                    <td style="padding: 6px 8px;" t-out="line['room']">A101</td>
+                </tr>
+            </t>
+        </tbody>
+    </table>
+    <p t-if="not lines">Aucune surveillance ne vous est attribuée pour cette session.</p>
+    <div t-if="ctx.get('exam_session_note')" style="margin: 12px 0;">
+        <strong>Consignes générales</strong>
+        <div t-out="ctx.get('exam_session_note')">Présence 15 minutes avant le début.</div>
+    </div>
+    <p>Votre planning individuel est joint à ce message au format PDF.</p>
+    <p>Cordialement,<br/><t t-out="user.name or ''">Le service des examens</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_exam_update" model="mail.template">
+        <field name="name">Examens : mise à jour du planning de surveillance</field>
+        <field name="model_id" ref="exam_management.model_exam_invigilator"/>
+        <field name="subject">Mise à jour de vos surveillances - {{ ctx.get('exam_session_name') }}</field>
+        <field name="email_from">{{ (user.email_formatted or object.env.company.email_formatted) }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="use_default_to" eval="False"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="description">Envoyée aux surveillants concernés par une modification après validation</field>
+        <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-size: 14px;">
+    <t t-set="lines" t-value="ctx.get('exam_lines', [])"/>
+    <p>Bonjour <t t-out="object.name or ''">Karim Alaoui</t>,</p>
+    <p>
+        Le planning de la session <strong t-out="ctx.get('exam_session_name') or ''">Session normale</strong>
+        a été modifié. Voici la liste à jour de vos surveillances, qui remplace la précédente :
+    </p>
+    <table t-if="lines" style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+        <thead>
+            <tr style="background-color: #b35c00; color: #ffffff;">
+                <th style="padding: 6px 8px; text-align: left;">Date</th>
+                <th style="padding: 6px 8px; text-align: left;">Horaire</th>
+                <th style="padding: 6px 8px; text-align: left;">Épreuve</th>
+                <th style="padding: 6px 8px; text-align: left;">Salle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <t t-foreach="lines" t-as="line">
+                <tr style="border-bottom: 1px solid #dee2e6;">
+                    <td style="padding: 6px 8px;" t-out="line['date']">mardi 12 janvier 2027</td>
+                    <td style="padding: 6px 8px;" t-out="line['hours']">09:00 - 11:00</td>
+                    <td style="padding: 6px 8px;">
+                        <t t-out="line['exam']">Programmation Java</t>
+                        <t t-if="line['level']"> (<t t-out="line['level']">GI3</t>)</t>
+                        <div t-if="line['instructions']" style="color: #6c757d; font-size: 12px;" t-out="line['instructions']">Documents interdits.</div>
+                    </td>
+                    <td style="padding: 6px 8px;" t-out="line['room']">A101</td>
+                </tr>
+            </t>
+        </tbody>
+    </table>
+    <p t-if="not lines">Vous n'avez plus de surveillance attribuée pour cette session.</p>
+    <p>Le planning individuel mis à jour est joint à ce message.</p>
+    <p>Cordialement,<br/><t t-out="user.name or ''">Le service des examens</t></p>
+</div>
+        </field>
+    </record>
+
+</odoo>
