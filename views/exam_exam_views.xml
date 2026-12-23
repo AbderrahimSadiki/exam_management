@@ -39,7 +39,7 @@
                     </div>
                     <div class="oe_title">
                         <label for="name"/>
-                        <h1><field name="name" placeholder="Ex. Programmation Java"/></h1>
+                        <h1><field name="name" widget="text" class="w-100" placeholder="Ex. Programmation Java"/></h1>
                     </div>
                     <group>
                         <group string="Épreuve">
