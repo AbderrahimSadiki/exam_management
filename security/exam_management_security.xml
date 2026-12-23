@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_groups_privilege_exam_management" model="res.groups.privilege">
+        <field name="name">Gestion des examens</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="exam_management_group_user" model="res.groups">
+        <field name="name">Consultation</field>
+        <field name="sequence">10</field>
+        <field name="comment">Consulte les sessions, les plannings et ses propres surveillances.</field>
+        <field name="privilege_id" ref="res_groups_privilege_exam_management"/>
+    </record>
+
+    <record id="exam_management_group_manager" model="res.groups">
+        <field name="name">Responsable des examens</field>
+        <field name="sequence">20</field>
+        <field name="comment">Prépare les sessions, planifie les examens, valide et diffuse les plannings.</field>
+        <field name="privilege_id" ref="res_groups_privilege_exam_management"/>
+        <field name="implied_ids" eval="[(4, ref('exam_management_group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

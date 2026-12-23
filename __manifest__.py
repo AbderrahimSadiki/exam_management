@@ -1,0 +1,29 @@
+{
+    'name': 'Gestion des examens',
+    'version': '1.0.0',
+    'category': 'Education',
+    'summary': "Planification des sessions d'examens, des salles et des surveillances",
+    'description': """
+Gestion des examens
+===================
+
+Application de planification des examens pour un établissement universitaire :
+
+* référentiel des salles et de leurs périodes d'indisponibilité ;
+* gestion des intervenants, de leurs disponibilites et de leurs limites de charge ;
+* sessions d'examens, créneaux horaires et épreuves ;
+* affectation manuelle ou automatique des salles et des surveillants ;
+* détection des conflits (salles, surveillants, groupes, capacité, indisponibilités) ;
+* plannings généraux et individuels en PDF, vues calendrier et tableau ;
+* convocations et notifications de mise à jour envoyées par courrier électronique.
+""",
+    'author': 'Abderrahim Sadiki',
+    'website': 'https://github.com/AbderrahimSadiki/exam_management',
+    'depends': ['mail'],
+    'data': [
+        'security/exam_management_security.xml',
+    ],
+    'application': True,
+    'installable': True,
+    'license': 'LGPL-3',
+}
