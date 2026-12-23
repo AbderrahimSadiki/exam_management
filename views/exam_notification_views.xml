@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="exam_notification_view_list" model="ir.ui.view">
+        <field name="name">exam.notification.view.list</field>
+        <field name="model">exam.notification</field>
+        <field name="arch" type="xml">
+            <list string="Notifications" create="0" edit="0"
+                  decoration-danger="state == 'exception'" decoration-muted="state == 'cancel'">
+                <field name="create_date" string="Date"/>
+                <field name="session_id"/>
+                <field name="invigilator_id"/>
+                <field name="email_to"/>
+                <field name="notification_type" widget="badge" decoration-info="notification_type == 'convocation'"
+                       decoration-warning="notification_type == 'update'"/>
+                <field name="assignment_count"/>
+                <field name="state" widget="badge" decoration-success="state in ('sent', 'received')"
+                       decoration-warning="state == 'outgoing'" decoration-danger="state == 'exception'"/>
+                <button name="action_send_now" type="object" string="Envoyer" icon="send"
+                        invisible="state not in ('outgoing', 'exception')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_notification_view_form" model="ir.ui.view">
+        <field name="name">exam.notification.view.form</field>
+        <field name="model">exam.notification</field>
+        <field name="arch" type="xml">
+            <form string="Notification" create="0" edit="0">
+                <header>
+                    <button name="action_send_now" type="object" string="Envoyer maintenant" class="btn-primary"
+                            invisible="state not in ('outgoing', 'exception')"/>
+                    <button name="action_resend" type="object" string="Renvoyer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="subject"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="session_id"/>
+                            <field name="invigilator_id"/>
+                            <field name="email_to"/>
+                        </group>
+                        <group>
+                            <field name="notification_type"/>
+                            <field name="create_date" string="Préparée le"/>
+                            <field name="assignment_count"/>
+                            <field name="mail_id"/>
+                        </group>
+                    </group>
+                    <group string="Motif de l'échec" invisible="not failure_reason">
+                        <field name="failure_reason" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_notification_view_search" model="ir.ui.view">
+        <field name="name">exam.notification.view.search</field>
+        <field name="model">exam.notification</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="invigilator_id"/>
+                <field name="session_id"/>
+                <filter name="pending" string="En attente" domain="[('state', '=', 'outgoing')]"/>
+                <filter name="sent" string="Envoyées" domain="[('state', 'in', ('sent', 'received'))]"/>
+                <filter name="failed" string="En échec" domain="[('state', '=', 'exception')]"/>
+                <separator/>
+                <filter name="convocation" string="Convocations" domain="[('notification_type', '=', 'convocation')]"/>
+                <filter name="update" string="Mises à jour" domain="[('notification_type', '=', 'update')]"/>
+                <group>
+                    <filter name="groupby_session" string="Session" context="{'group_by': 'session_id'}"/>
+                    <filter name="groupby_state" string="Statut" context="{'group_by': 'state'}"/>
+                    <filter name="groupby_invigilator" string="Intervenant" context="{'group_by': 'invigilator_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_notification_action" model="ir.actions.act_window">
+        <field name="name">Notifications envoyées</field>
+        <field name="res_model">exam.notification</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucune notification</p>
+            <p>Les convocations sont envoyées automatiquement lors de la validation d'une session.</p>
+        </field>
+    </record>
+
+</odoo>

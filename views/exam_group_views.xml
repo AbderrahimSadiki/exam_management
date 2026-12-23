@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="exam_group_view_list" model="ir.ui.view">
+        <field name="name">exam.group.view.list</field>
+        <field name="model">exam.group</field>
+        <field name="arch" type="xml">
+            <list string="Groupes" editable="bottom">
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="level"/>
+                <field name="level_code"/>
+                <field name="student_count" sum="Total"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_group_view_search" model="ir.ui.view">
+        <field name="name">exam.group.view.search</field>
+        <field name="model">exam.group</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="program_id"/>
+                <field name="level_code"/>
+                <filter name="archived" string="Archivés" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="groupby_program" string="Filière" context="{'group_by': 'program_id'}"/>
+                    <filter name="groupby_level" string="Niveau" context="{'group_by': 'level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_group_action" model="ir.actions.act_window">
+        <field name="name">Groupes d'étudiants</field>
+        <field name="res_model">exam.group</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer un groupe d'étudiants</p>
+            <p>L'effectif des groupes alimente automatiquement celui des examens.</p>
+        </field>
+    </record>
+
+</odoo>

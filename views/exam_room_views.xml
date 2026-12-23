@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="exam_room_view_list" model="ir.ui.view">
+        <field name="name">exam.room.view.list</field>
+        <field name="model">exam.room</field>
+        <field name="arch" type="xml">
+            <list string="Salles" decoration-muted="state == 'unavailable'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="room_type"/>
+                <field name="building" optional="show"/>
+                <field name="capacity" sum="Capacité totale"/>
+                <field name="assignment_count" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'" decoration-danger="state == 'unavailable'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_room_view_kanban" model="ir.ui.view">
+        <field name="name">exam.room.view.kanban</field>
+        <field name="model">exam.room</field>
+        <field name="arch" type="xml">
+            <kanban class="o_exam_management_room_kanban">
+                <field name="color"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="code" class="fw-bold fs-5"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'available'" decoration-danger="state == 'unavailable'"/>
+                        </div>
+                        <field name="name"/>
+                        <div class="d-flex justify-content-between text-muted mt-2">
+                            <field name="room_type"/>
+                            <span><field name="capacity"/> places</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="exam_room_view_form" model="ir.ui.view">
+        <field name="name">exam.room.view.form</field>
+        <field name="model">exam.room</field>
+        <field name="arch" type="xml">
+            <form string="Salle">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_assignments" type="object" class="oe_stat_button" icon="calendar_today">
+                            <field name="assignment_count" widget="statinfo" string="Examens"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archivée" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ex. Salle A101"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="room_type"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="building"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Indisponibilités" name="unavailability">
+                            <field name="unavailability_ids">
+                                <list editable="bottom">
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Équipements et remarques" name="equipment">
+                            <field name="equipment" placeholder="Vidéoprojecteur, postes informatiques, accessibilité..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_room_view_search" model="ir.ui.view">
+        <field name="name">exam.room.view.search</field>
+        <field name="model">exam.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="building"/>
+                <filter name="available" string="Disponibles" domain="[('state', '=', 'available')]"/>
+                <filter name="unavailable" string="Indisponibles" domain="[('state', '=', 'unavailable')]"/>
+                <separator/>
+                <filter name="archived" string="Archivées" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="groupby_type" string="Type" context="{'group_by': 'room_type'}"/>
+                    <filter name="groupby_building" string="Bâtiment" context="{'group_by': 'building'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_room_action" model="ir.actions.act_window">
+        <field name="name">Salles</field>
+        <field name="res_model">exam.room</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer une salle d'examen</p>
+            <p>Renseignez la capacité et le type de chaque salle pour que la planification en tienne compte.</p>
+        </field>
+    </record>
+
+</odoo>

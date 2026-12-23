@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="exam_menu_root" name="Examens" sequence="45"
+              web_icon="exam_management,static/description/icon.png"
+              groups="exam_management_group_user"/>
+
+    <menuitem id="exam_menu_planning" name="Planification" parent="exam_menu_root" sequence="10"/>
+    <menuitem id="exam_session_menu" action="exam_session_action" parent="exam_menu_planning" sequence="10"/>
+    <menuitem id="exam_exam_menu" action="exam_exam_action" parent="exam_menu_planning" sequence="20"/>
+    <menuitem id="exam_assignment_menu" action="exam_assignment_action" parent="exam_menu_planning" sequence="30"/>
+    <menuitem id="exam_slot_menu" action="exam_slot_action" parent="exam_menu_planning" sequence="40"/>
+
+    <menuitem id="exam_menu_resources" name="Ressources" parent="exam_menu_root" sequence="20"/>
+    <menuitem id="exam_room_menu" action="exam_room_action" parent="exam_menu_resources" sequence="10"/>
+    <menuitem id="exam_invigilator_menu" action="exam_invigilator_action" parent="exam_menu_resources" sequence="20"/>
+
+    <menuitem id="exam_notification_menu" name="Notifications" action="exam_notification_action"
+              parent="exam_menu_root" sequence="30" groups="exam_management_group_manager"/>
+
+    <menuitem id="exam_menu_configuration" name="Configuration" parent="exam_menu_root" sequence="90"
+              groups="exam_management_group_manager"/>
+    <menuitem id="exam_program_menu" action="exam_program_action" parent="exam_menu_configuration" sequence="10"/>
+    <menuitem id="exam_group_menu" action="exam_group_action" parent="exam_menu_configuration" sequence="20"/>
+    <menuitem id="exam_department_menu" action="exam_department_action" parent="exam_menu_configuration" sequence="30"/>
+
+</odoo>

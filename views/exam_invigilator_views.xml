@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="exam_invigilator_view_list" model="ir.ui.view">
+        <field name="name">exam.invigilator.view.list</field>
+        <field name="model">exam.invigilator</field>
+        <field name="arch" type="xml">
+            <list string="Intervenants">
+                <field name="employee_number"/>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="invigilator_type"/>
+                <field name="email"/>
+                <field name="phone" optional="hide"/>
+                <field name="max_daily_invigilations" optional="hide"/>
+                <field name="assignment_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_invigilator_view_form" model="ir.ui.view">
+        <field name="name">exam.invigilator.view.form</field>
+        <field name="model">exam.invigilator</field>
+        <field name="arch" type="xml">
+            <form string="Intervenant">
+                <header>
+                    <button name="action_print_schedule" type="object" string="Imprimer le planning"
+                            icon="print" invisible="not assignment_count"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_assignments" type="object" class="oe_stat_button" icon="visibility">
+                            <field name="assignment_count" widget="statinfo" string="Surveillances"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Inactif" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nom et prénom"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identification">
+                            <field name="employee_number"/>
+                            <field name="department_id"/>
+                            <field name="invigilator_type"/>
+                            <field name="user_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Coordonnées">
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                        </group>
+                        <group string="Limites de surveillance">
+                            <field name="max_daily_invigilations"/>
+                            <field name="max_session_invigilations"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Indisponibilités" name="unavailability">
+                            <field name="unavailability_ids">
+                                <list editable="bottom">
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Historique des surveillances" name="assignments">
+                            <field name="assignment_ids" readonly="1">
+                                <list>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="exam_id"/>
+                                    <field name="level_code"/>
+                                    <field name="room_id"/>
+                                    <field name="session_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notifications" name="notifications">
+                            <field name="notification_ids" readonly="1">
+                                <list>
+                                    <field name="create_date" string="Date"/>
+                                    <field name="session_id"/>
+                                    <field name="notification_type"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_invigilator_view_search" model="ir.ui.view">
+        <field name="name">exam.invigilator.view.search</field>
+        <field name="model">exam.invigilator</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('employee_number', 'ilike', self)]"/>
+                <field name="department_id"/>
+                <field name="email"/>
+                <filter name="permanent" string="Enseignants permanents" domain="[('invigilator_type', '=', 'permanent')]"/>
+                <filter name="temporary" string="Vacataires" domain="[('invigilator_type', '=', 'temporary')]"/>
+                <filter name="administrative" string="Personnel administratif" domain="[('invigilator_type', '=', 'administrative')]"/>
+                <separator/>
+                <filter name="archived" string="Inactifs" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="groupby_department" string="Département" context="{'group_by': 'department_id'}"/>
+                    <filter name="groupby_type" string="Type" context="{'group_by': 'invigilator_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_invigilator_action" model="ir.actions.act_window">
+        <field name="name">Intervenants</field>
+        <field name="res_model">exam.invigilator</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer un intervenant</p>
+            <p>Enseignants, vacataires et personnels susceptibles d'assurer les surveillances.</p>
+        </field>
+    </record>
+
+</odoo>

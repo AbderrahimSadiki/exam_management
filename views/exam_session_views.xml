@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="exam_session_view_list" model="ir.ui.view">
+        <field name="name">exam.session.view.list</field>
+        <field name="model">exam.session</field>
+        <field name="arch" type="xml">
+            <list string="Sessions d'examens">
+                <field name="name"/>
+                <field name="academic_year"/>
+                <field name="semester"/>
+                <field name="session_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="exam_count"/>
+                <field name="planning_progress" widget="progressbar"/>
+                <field name="manager_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'planning'" decoration-success="state == 'validated'"
+                       decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="exam_session_view_form" model="ir.ui.view">
+        <field name="name">exam.session.view.form</field>
+        <field name="model">exam.session</field>
+        <field name="arch" type="xml">
+            <form string="Session d'examens">
+                <header>
+                    <button name="action_start_planning" type="object" string="Démarrer la planification"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_open_slot_generate" type="object" string="Générer les créneaux"
+                            invisible="state not in ('draft', 'planning')"/>
+                    <button name="action_open_auto_assign" type="object" string="Affectation automatique"
+                            class="btn-primary" invisible="state != 'planning'"/>
+                    <button name="action_validate" type="object" string="Valider le planning"
+                            class="btn-primary" invisible="state != 'planning'"
+                            confirm="Le planning sera validé et une convocation sera envoyée à chaque surveillant. Continuer ?"/>
+                    <button name="action_print_planning" type="object" string="Planning général"
+                            icon="print" invisible="state in ('draft',)"/>
+                    <button name="action_print_invigilator_schedules" type="object" string="Plannings individuels"
+                            icon="print" invisible="state not in ('validated', 'closed')"/>
+                    <button name="action_send_notifications" type="object" string="Renvoyer les convocations"
+                            invisible="state != 'validated'"/>
+                    <button name="action_reopen" type="object" string="Rouvrir la planification"
+                            invisible="state != 'validated'"/>
+                    <button name="action_close" type="object" string="Clôturer"
+                            invisible="state != 'validated'"/>
+                    <button name="action_reset_to_draft" type="object" string="Remettre en préparation"
+                            invisible="state != 'planning'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,planning,validated,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_exams" type="object" class="oe_stat_button" icon="article">
+                            <field name="exam_count" widget="statinfo" string="Examens"/>
+                        </button>
+                        <button name="action_view_slots" type="object" class="oe_stat_button" icon="schedule">
+                            <field name="slot_count" widget="statinfo" string="Créneaux"/>
+                        </button>
+                        <button name="action_view_planning" type="object" class="oe_stat_button" icon="calendar_today">
+                            <field name="invigilator_count" widget="statinfo" string="Surveillants"/>
+                        </button>
+                        <button name="action_view_notifications" type="object" class="oe_stat_button" icon="mail"
+                                invisible="not notification_count">
+                            <field name="notification_count" widget="statinfo" string="Notifications"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ex. Session normale - Semestre 1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="academic_year"/>
+                            <field name="semester"/>
+                            <field name="session_type"/>
+                            <field name="manager_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <label for="date_start" string="Période"/>
+                            <div class="o_row">
+                                <field name="date_start" widget="daterange" options="{'end_date_field': 'date_end'}"/>
+                                <field name="date_end" invisible="1"/>
+                            </div>
+                            <field name="planning_progress" widget="progressbar"/>
+                            <field name="issue_count" invisible="state not in ('planning',)"
+                                   decoration-danger="blocking_issue_count"/>
+                            <field name="blocking_issue_count" invisible="1"/>
+                            <field name="validated_by_id" invisible="not validated_by_id"/>
+                            <field name="validation_date" invisible="not validation_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Examens" name="exams">
+                            <field name="exam_ids" context="{'default_session_id': id}">
+                                <list decoration-muted="state == 'unscheduled'">
+                                    <field name="name"/>
+                                    <field name="code" optional="show"/>
+                                    <field name="level_code"/>
+                                    <field name="student_count" sum="Total"/>
+                                    <field name="slot_id"/>
+                                    <field name="room_ids" widget="many2many_tags"/>
+                                    <field name="invigilator_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'assigned'"
+                                           decoration-warning="state == 'scheduled'"
+                                           decoration-danger="state == 'unscheduled'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Créneaux" name="slots">
+                            <field name="slot_ids" context="{'default_session_id': id}">
+                                <list editable="bottom">
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="exam_count"/>
+                                    <field name="student_count"/>
+                                    <field name="available_capacity"/>
+                                    <field name="available_invigilator_count"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contrôle du planning" name="issues">
+                            <field name="planning_issues_html" nolabel="1"/>
+                        </page>
+                        <page string="Règles de planification" name="rules">
+                            <group>
+                                <group string="Surveillance des salles">
+                                    <field name="min_invigilators"/>
+                                    <field name="max_invigilators"/>
+                                    <field name="students_per_invigilator"/>
+                                </group>
+                                <group string="Charge des intervenants">
+                                    <field name="max_daily_invigilations"/>
+                                    <field name="rest_minutes"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Consignes générales" name="note">
+                            <field name="note" placeholder="Consignes reprises dans les convocations..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="exam_session_view_search" model="ir.ui.view">
+        <field name="name">exam.session.view.search</field>
+        <field name="model">exam.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="academic_year"/>
+                <filter name="in_progress" string="En cours" domain="[('state', 'in', ('draft', 'planning'))]"/>
+                <filter name="validated" string="Validées" domain="[('state', '=', 'validated')]"/>
+                <filter name="closed" string="Clôturées" domain="[('state', '=', 'closed')]"/>
+                <group>
+                    <filter name="groupby_year" string="Année universitaire" context="{'group_by': 'academic_year'}"/>
+                    <filter name="groupby_state" string="Statut" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="exam_session_action" model="ir.actions.act_window">
+        <field name="name">Sessions d'examens</field>
+        <field name="res_model">exam.session</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer une session d'examens</p>
+            <p>Une session regroupe les créneaux, les épreuves et leurs affectations jusqu'à la diffusion du planning.</p>
+        </field>
+    </record>
+
+</odoo>
