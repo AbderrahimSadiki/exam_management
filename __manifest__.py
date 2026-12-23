@@ -22,6 +22,7 @@ Application de planification des examens pour un établissement universitaire :
     'depends': ['mail'],
     'data': [
         'security/exam_management_security.xml',
+        'security/ir.access.csv',
     ],
     'application': True,
     'installable': True,
