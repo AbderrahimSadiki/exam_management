@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_session_planning" model="ir.actions.report">
+        <field name="name">Planning général</field>
+        <field name="model">exam.session</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">exam_management.report_session_planning</field>
+        <field name="print_report_name">'Planning - %s' % object.name</field>
+        <field name="paperformat_id" ref="exam_management.paperformat_exam_planning"/>
+        <field name="binding_model_id" ref="model_exam_session"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_invigilator_schedule" model="ir.actions.report">
+        <field name="name">Planning de surveillance</field>
+        <field name="model">exam.invigilator</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">exam_management.report_invigilator_schedule</field>
+        <field name="print_report_name">'Surveillances - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_exam_invigilator"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

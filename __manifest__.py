@@ -23,6 +23,9 @@ Application de planification des examens pour un établissement universitaire :
     'data': [
         'security/exam_management_security.xml',
         'security/ir.access.csv',
+        'data/exam_management_data.xml',
+        'report/exam_reports.xml',
+        'report/exam_templates.xml',
         'wizard/exam_session_auto_assign_views.xml',
         'wizard/exam_slot_generate_views.xml',
         'views/exam_department_views.xml',
