@@ -41,6 +41,9 @@ Application de planification des examens pour un établissement universitaire :
         'views/exam_notification_views.xml',
         'views/exam_menus.xml',
     ],
+    'demo': [
+        'demo/exam_management_demo.xml',
+    ],
     'application': True,
     'installable': True,
     'license': 'LGPL-3',

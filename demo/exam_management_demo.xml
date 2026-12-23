@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="exam_department_info" model="exam.department">
+        <field name="name">Informatique</field>
+        <field name="code">INFO</field>
+    </record>
+    <record id="exam_department_math" model="exam.department">
+        <field name="name">Mathématiques et statistiques</field>
+        <field name="code">MATH</field>
+    </record>
+    <record id="exam_department_civil" model="exam.department">
+        <field name="name">Génie civil</field>
+        <field name="code">GCV</field>
+    </record>
+    <record id="exam_department_lang" model="exam.department">
+        <field name="name">Langues et communication</field>
+        <field name="code">LC</field>
+    </record>
+    <record id="exam_department_admin" model="exam.department">
+        <field name="name">Administration</field>
+        <field name="code">ADM</field>
+    </record>
+
+    <record id="exam_program_gi" model="exam.program">
+        <field name="name">Génie Informatique</field>
+        <field name="code">GI</field>
+        <field name="department_id" ref="exam_department_info"/>
+        <field name="color">4</field>
+    </record>
+    <record id="exam_program_gc" model="exam.program">
+        <field name="name">Génie Civil</field>
+        <field name="code">GC</field>
+        <field name="department_id" ref="exam_department_civil"/>
+        <field name="color">2</field>
+    </record>
+
+    <record id="exam_group_gi1" model="exam.group">
+        <field name="name">GI1</field>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">1</field>
+        <field name="student_count">52</field>
+    </record>
+    <record id="exam_group_gi2" model="exam.group">
+        <field name="name">GI2</field>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">2</field>
+        <field name="student_count">40</field>
+    </record>
+    <record id="exam_group_gi3" model="exam.group">
+        <field name="name">GI3</field>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">3</field>
+        <field name="student_count">38</field>
+    </record>
+    <record id="exam_group_gc1" model="exam.group">
+        <field name="name">GC1</field>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">1</field>
+        <field name="student_count">55</field>
+    </record>
+    <record id="exam_group_gc2" model="exam.group">
+        <field name="name">GC2</field>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">2</field>
+        <field name="student_count">46</field>
+    </record>
+    <record id="exam_group_gc3" model="exam.group">
+        <field name="name">GC3</field>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">3</field>
+        <field name="student_count">42</field>
+    </record>
+
+    <record id="exam_room_a101" model="exam.room">
+        <field name="name">Salle A101</field>
+        <field name="code">A101</field>
+        <field name="capacity">40</field>
+        <field name="room_type">classroom</field>
+        <field name="building">Bâtiment A</field>
+    </record>
+    <record id="exam_room_a102" model="exam.room">
+        <field name="name">Salle A102</field>
+        <field name="code">A102</field>
+        <field name="capacity">40</field>
+        <field name="room_type">classroom</field>
+        <field name="building">Bâtiment A</field>
+    </record>
+    <record id="exam_room_a103" model="exam.room">
+        <field name="name">Salle A103</field>
+        <field name="code">A103</field>
+        <field name="capacity">36</field>
+        <field name="room_type">classroom</field>
+        <field name="building">Bâtiment A</field>
+    </record>
+    <record id="exam_room_b201" model="exam.room">
+        <field name="name">Salle B201</field>
+        <field name="code">B201</field>
+        <field name="capacity">60</field>
+        <field name="room_type">classroom</field>
+        <field name="building">Bâtiment B</field>
+    </record>
+    <record id="exam_room_b202" model="exam.room">
+        <field name="name">Salle B202</field>
+        <field name="code">B202</field>
+        <field name="capacity">60</field>
+        <field name="room_type">classroom</field>
+        <field name="building">Bâtiment B</field>
+    </record>
+    <record id="exam_room_amphi1" model="exam.room">
+        <field name="name">Amphithéâtre 1</field>
+        <field name="code">AMPHI1</field>
+        <field name="capacity">150</field>
+        <field name="room_type">amphitheater</field>
+        <field name="building">Bâtiment central</field>
+    </record>
+    <record id="exam_room_amphi2" model="exam.room">
+        <field name="name">Amphithéâtre 2</field>
+        <field name="code">AMPHI2</field>
+        <field name="capacity">120</field>
+        <field name="room_type">amphitheater</field>
+        <field name="building">Bâtiment central</field>
+    </record>
+    <record id="exam_room_labo1" model="exam.room">
+        <field name="name">Laboratoire informatique 1</field>
+        <field name="code">LABO1</field>
+        <field name="capacity">30</field>
+        <field name="room_type">computer_lab</field>
+        <field name="building">Bâtiment C</field>
+    </record>
+    <record id="exam_room_labo2" model="exam.room">
+        <field name="name">Laboratoire informatique 2</field>
+        <field name="code">LABO2</field>
+        <field name="capacity">30</field>
+        <field name="room_type">computer_lab</field>
+        <field name="building">Bâtiment C</field>
+    </record>
+    <record id="exam_room_unavailability_b202" model="exam.room.unavailability">
+        <field name="room_id" ref="exam_room_b202"/>
+        <field name="date_start">2027-01-14 07:00:00</field>
+        <field name="date_end">2027-01-14 18:00:00</field>
+        <field name="reason">Maintenance du système de chauffage</field>
+    </record>
+
+    <record id="exam_invigilator_karim" model="exam.invigilator">
+        <field name="name">Karim Alaoui</field>
+        <field name="employee_number">INV001</field>
+        <field name="email">k.alaoui@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 10 20</field>
+        <field name="department_id" ref="exam_department_info"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_salma" model="exam.invigilator">
+        <field name="name">Salma Bennani</field>
+        <field name="employee_number">INV002</field>
+        <field name="email">s.bennani@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 11 21</field>
+        <field name="department_id" ref="exam_department_info"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_youssef" model="exam.invigilator">
+        <field name="name">Youssef El Idrissi</field>
+        <field name="employee_number">INV003</field>
+        <field name="email">y.elidrissi@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 12 22</field>
+        <field name="department_id" ref="exam_department_math"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_nadia" model="exam.invigilator">
+        <field name="name">Nadia Tazi</field>
+        <field name="employee_number">INV004</field>
+        <field name="email">n.tazi@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 13 23</field>
+        <field name="department_id" ref="exam_department_math"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_hamza" model="exam.invigilator">
+        <field name="name">Hamza Berrada</field>
+        <field name="employee_number">INV005</field>
+        <field name="email">h.berrada@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 14 24</field>
+        <field name="department_id" ref="exam_department_info"/>
+        <field name="invigilator_type">temporary</field>
+    </record>
+    <record id="exam_invigilator_imane" model="exam.invigilator">
+        <field name="name">Imane Chraibi</field>
+        <field name="employee_number">INV006</field>
+        <field name="email">i.chraibi@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 15 25</field>
+        <field name="department_id" ref="exam_department_lang"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_omar" model="exam.invigilator">
+        <field name="name">Omar Fassi</field>
+        <field name="employee_number">INV007</field>
+        <field name="email">o.fassi@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 16 26</field>
+        <field name="department_id" ref="exam_department_civil"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_hajar" model="exam.invigilator">
+        <field name="name">Hajar Lahlou</field>
+        <field name="employee_number">INV008</field>
+        <field name="email">h.lahlou@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 17 27</field>
+        <field name="department_id" ref="exam_department_civil"/>
+        <field name="invigilator_type">permanent</field>
+    </record>
+    <record id="exam_invigilator_mehdi" model="exam.invigilator">
+        <field name="name">Mehdi Ouazzani</field>
+        <field name="employee_number">INV009</field>
+        <field name="email">m.ouazzani@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 18 28</field>
+        <field name="department_id" ref="exam_department_admin"/>
+        <field name="invigilator_type">administrative</field>
+    </record>
+    <record id="exam_invigilator_sara" model="exam.invigilator">
+        <field name="name">Sara Kettani</field>
+        <field name="employee_number">INV010</field>
+        <field name="email">s.kettani@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 19 29</field>
+        <field name="department_id" ref="exam_department_admin"/>
+        <field name="invigilator_type">administrative</field>
+    </record>
+    <record id="exam_invigilator_anas" model="exam.invigilator">
+        <field name="name">Anas Benjelloun</field>
+        <field name="employee_number">INV011</field>
+        <field name="email">a.benjelloun@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 20 30</field>
+        <field name="department_id" ref="exam_department_info"/>
+        <field name="invigilator_type">temporary</field>
+    </record>
+    <record id="exam_invigilator_leila" model="exam.invigilator">
+        <field name="name">Leila Amrani</field>
+        <field name="employee_number">INV012</field>
+        <field name="email">l.amrani@ensa-exemple.ma</field>
+        <field name="phone">+212 6 00 00 21 31</field>
+        <field name="department_id" ref="exam_department_math"/>
+        <field name="invigilator_type">temporary</field>
+    </record>
+    <record id="exam_invigilator_unavailability_nadia" model="exam.invigilator.unavailability">
+        <field name="invigilator_id" ref="exam_invigilator_nadia"/>
+        <field name="date_start">2027-01-13 07:00:00</field>
+        <field name="date_end">2027-01-13 18:00:00</field>
+        <field name="reason">Jury de soutenance</field>
+    </record>
+
+    <record id="exam_session_s1" model="exam.session">
+        <field name="name">Session normale - Semestre 1</field>
+        <field name="academic_year">2026/2027</field>
+        <field name="semester">s1</field>
+        <field name="session_type">normal</field>
+        <field name="date_start">2027-01-11</field>
+        <field name="date_end">2027-01-16</field>
+        <field name="state">planning</field>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="note" type="html"><ul><li>Présence des surveillants 15 minutes avant le début de l'épreuve.</li><li>Vérification de la carte d'étudiant à l'entrée de la salle.</li><li>Téléphones éteints et rangés dans les sacs.</li></ul></field>
+    </record>
+
+    <record id="exam_slot_11_0" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-11 09:00:00</field>
+        <field name="date_end">2027-01-11 11:00:00</field>
+    </record>
+    <record id="exam_slot_11_1" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-11 14:00:00</field>
+        <field name="date_end">2027-01-11 16:00:00</field>
+    </record>
+    <record id="exam_slot_12_0" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-12 09:00:00</field>
+        <field name="date_end">2027-01-12 11:00:00</field>
+    </record>
+    <record id="exam_slot_12_1" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-12 14:00:00</field>
+        <field name="date_end">2027-01-12 16:00:00</field>
+    </record>
+    <record id="exam_slot_13_0" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-13 09:00:00</field>
+        <field name="date_end">2027-01-13 11:00:00</field>
+    </record>
+    <record id="exam_slot_13_1" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-13 14:00:00</field>
+        <field name="date_end">2027-01-13 16:00:00</field>
+    </record>
+    <record id="exam_slot_14_0" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-14 09:00:00</field>
+        <field name="date_end">2027-01-14 11:00:00</field>
+    </record>
+    <record id="exam_slot_14_1" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-14 14:00:00</field>
+        <field name="date_end">2027-01-14 16:00:00</field>
+    </record>
+    <record id="exam_slot_15_0" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-15 09:00:00</field>
+        <field name="date_end">2027-01-15 11:00:00</field>
+    </record>
+    <record id="exam_slot_15_1" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-15 14:00:00</field>
+        <field name="date_end">2027-01-15 16:00:00</field>
+    </record>
+    <record id="exam_slot_16_0" model="exam.slot">
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="date_start">2027-01-16 09:00:00</field>
+        <field name="date_end">2027-01-16 11:00:00</field>
+    </record>
+
+    <record id="exam_exam_java" model="exam.exam">
+        <field name="name">Programmation Java</field>
+        <field name="code">GI3-JAV</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">3</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi3')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_karim"/>
+        <field name="slot_id" ref="exam_slot_12_0"/>
+        <field name="instructions">Documents non autorisés.</field>
+    </record>
+    <record id="exam_exam_bd" model="exam.exam">
+        <field name="name">Bases de données avancées</field>
+        <field name="code">GI2-BDA</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">2</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi2')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_salma"/>
+        <field name="slot_id" ref="exam_slot_12_0"/>
+    </record>
+    <record id="exam_exam_reseaux" model="exam.exam">
+        <field name="name">Réseaux informatiques</field>
+        <field name="code">GI3-RES</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">3</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi3')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_hamza"/>
+        <field name="slot_id" ref="exam_slot_12_1"/>
+        <field name="instructions">Calculatrice non programmable autorisée.</field>
+    </record>
+    <record id="exam_exam_erp" model="exam.exam">
+        <field name="name">Progiciels de gestion intégrés (Odoo)</field>
+        <field name="code">GI3-ERP</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">3</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi3')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_anas"/>
+        <field name="room_type">computer_lab</field>
+        <field name="instructions">Épreuve pratique sur poste.</field>
+    </record>
+    <record id="exam_exam_gl" model="exam.exam">
+        <field name="name">Génie logiciel</field>
+        <field name="code">GI3-GLO</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">3</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi3')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_salma"/>
+    </record>
+    <record id="exam_exam_algo" model="exam.exam">
+        <field name="name">Algorithmique avancée</field>
+        <field name="code">GI2-ALG</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">2</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi2')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_karim"/>
+    </record>
+    <record id="exam_exam_os" model="exam.exam">
+        <field name="name">Systèmes d'exploitation</field>
+        <field name="code">GI2-SYS</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">2</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi2')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_hamza"/>
+    </record>
+    <record id="exam_exam_analyse" model="exam.exam">
+        <field name="name">Analyse numérique</field>
+        <field name="code">GI1-ANA</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">1</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi1')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_youssef"/>
+        <field name="instructions">Calculatrice autorisée.</field>
+    </record>
+    <record id="exam_exam_archi" model="exam.exam">
+        <field name="name">Architecture des ordinateurs</field>
+        <field name="code">GI1-ARC</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gi"/>
+        <field name="level">1</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gi1')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_anas"/>
+    </record>
+    <record id="exam_exam_rdm" model="exam.exam">
+        <field name="name">Résistance des matériaux</field>
+        <field name="code">GC2-RDM</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">2</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gc2')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_omar"/>
+        <field name="instructions">Formulaire autorisé.</field>
+    </record>
+    <record id="exam_exam_sols" model="exam.exam">
+        <field name="name">Mécanique des sols</field>
+        <field name="code">GC3-MSO</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">3</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gc3')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_hajar"/>
+    </record>
+    <record id="exam_exam_beton" model="exam.exam">
+        <field name="name">Béton armé</field>
+        <field name="code">GC3-BAR</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">3</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gc3')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_omar"/>
+    </record>
+    <record id="exam_exam_topo" model="exam.exam">
+        <field name="name">Topographie</field>
+        <field name="code">GC1-TOP</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">1</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gc1')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_hajar"/>
+    </record>
+    <record id="exam_exam_anglais" model="exam.exam">
+        <field name="name">Anglais technique</field>
+        <field name="code">GC1-ANG</field>
+        <field name="session_id" ref="exam_session_s1"/>
+        <field name="program_id" ref="exam_program_gc"/>
+        <field name="level">1</field>
+        <field name="group_ids" eval="[(6, 0, [ref('exam_group_gc1')])]"/>
+        <field name="responsible_id" ref="exam_invigilator_imane"/>
+    </record>
+
+    <record id="exam_assignment_java" model="exam.assignment">
+        <field name="exam_id" ref="exam_exam_java"/>
+        <field name="room_id" ref="exam_room_a101"/>
+        <field name="student_count">38</field>
+        <field name="invigilator_ids" eval="[(6, 0, [ref('exam_invigilator_karim'), ref('exam_invigilator_youssef')])]"/>
+    </record>
+    <record id="exam_assignment_bd" model="exam.assignment">
+        <field name="exam_id" ref="exam_exam_bd"/>
+        <field name="room_id" ref="exam_room_a102"/>
+        <field name="student_count">40</field>
+        <field name="invigilator_ids" eval="[(6, 0, [ref('exam_invigilator_salma'), ref('exam_invigilator_mehdi')])]"/>
+    </record>
+    <record id="exam_assignment_reseaux" model="exam.assignment">
+        <field name="exam_id" ref="exam_exam_reseaux"/>
+        <field name="room_id" ref="exam_room_a101"/>
+        <field name="student_count">38</field>
+        <field name="invigilator_ids" eval="[(6, 0, [ref('exam_invigilator_karim'), ref('exam_invigilator_sara')])]"/>
+    </record>
+
+</odoo>
