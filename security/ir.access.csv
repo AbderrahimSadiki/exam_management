@@ -23,3 +23,6 @@ access_exam_assignment_user,exam.assignment: consultation,exam.assignment,exam_m
 access_exam_assignment_manager,exam.assignment: responsable,exam.assignment,exam_management.exam_management_group_manager,crud,
 access_exam_notification_user,exam.notification: consultation,exam.notification,exam_management.exam_management_group_user,r,
 access_exam_notification_manager,exam.notification: responsable,exam.notification,exam_management.exam_management_group_manager,crud,
+access_exam_session_auto_assign_manager,exam.session.auto.assign: responsable,exam.session.auto.assign,exam_management.exam_management_group_manager,crud,
+access_exam_slot_generate_manager,exam.slot.generate: responsable,exam.slot.generate,exam_management.exam_management_group_manager,crud,
+access_exam_slot_generate_line_manager,exam.slot.generate.line: responsable,exam.slot.generate.line,exam_management.exam_management_group_manager,crud,

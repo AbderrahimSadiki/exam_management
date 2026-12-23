@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="exam_session_auto_assign_view_form" model="ir.ui.view">
+        <field name="name">exam.session.auto.assign.view.form</field>
+        <field name="model">exam.session.auto.assign</field>
+        <field name="arch" type="xml">
+            <form string="Affectation automatique">
+                <field name="state" invisible="1"/>
+                <field name="session_id" invisible="1"/>
+                <div invisible="state != 'config'">
+                    <p class="text-muted">
+                        Le système propose un planning à partir des créneaux, des salles libres, des disponibilités
+                        des intervenants et des règles de la session. La proposition n'est pas diffusée :
+                        vous pourrez la corriger avant de valider la session.
+                    </p>
+                    <group>
+                        <field name="assign_slots"/>
+                        <field name="assign_rooms"/>
+                        <field name="assign_invigilators"/>
+                        <field name="reset_existing"/>
+                    </group>
+                </div>
+                <div invisible="state != 'done'">
+                    <field name="result_html" nolabel="1"/>
+                </div>
+                <footer>
+                    <button name="action_run" type="object" string="Lancer le calcul" class="btn-primary"
+                            invisible="state != 'config'"/>
+                    <button name="action_open_session" type="object" string="Examiner la proposition"
+                            class="btn-primary" invisible="state != 'done'"/>
+                    <button special="cancel" string="Fermer"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
