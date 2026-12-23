@@ -285,6 +285,16 @@ class ExamSession(models.Model):
                 attachment_ids=[attachment.copy().id],
                 subtype_xmlid='mail.mt_note',
             )
+            if invigilator.user_id:
+                # Internal Odoo notification for invigilators who have a user account
+                invigilator.message_notify(
+                    partner_ids=invigilator.user_id.partner_id.ids,
+                    subject=mail.subject,
+                    body=self.env._(
+                        "Vos surveillances pour la session %(session)s sont disponibles : "
+                        "%(count)s épreuve(s). Le planning individuel est joint à la fiche.",
+                        session=self.name, count=len(lines)),
+                )
         return self.env['exam.notification'].create(notification_vals)
 
     # ------------------------------------------------------------

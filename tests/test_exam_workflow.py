@@ -1,5 +1,5 @@
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from .common import ExamCommon
 
@@ -48,6 +48,18 @@ class TestExamWorkflow(ExamCommon):
         self.assertIn("Java", mail.body_html)
         self.assertEqual(len(mail.attachment_ids), 1)
         self.assertIn(notifications[0].invigilator_id.email, mail.email_to)
+
+    def test_validation_notifies_linked_user_internally(self):
+        user = new_test_user(self.env, login='exam_invigilator_user', groups='base.group_user')
+        self.invigilators[0].user_id = user
+        self.session.action_validate()
+        messages = self.env['mail.message'].search([
+            ('model', '=', 'exam.invigilator'),
+            ('res_id', '=', self.invigilators[0].id),
+            ('partner_ids', 'in', user.partner_id.ids),
+        ])
+        self.assertTrue(messages)
+        self.assertIn(self.session.name, messages[0].body)
 
     def test_change_after_validation_notifies_affected_invigilators(self):
         self.session.action_validate()
